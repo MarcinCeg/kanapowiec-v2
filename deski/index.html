@@ -40,8 +40,9 @@ a.tt{color:#ff7aa5}a.lk{color:#9cc0ff;font-size:13px;text-decoration:none}
 <div class="big" id="tabs"><button data-l="Marcin">Marcin</button><button data-l="Madzia">Madzia</button></div>
 <div class="sub" id="sub"></div>
 <div class="row"><span>Klikam jako:</span><button class="pill" data-me="Marcin">Marcin</button><button class="pill" data-me="Madzia">Madzia</button></div>
-<div class="row"><select id="fBrand"></select><select id="fSort"><option value="r">Ranking: najładniejsze</option><option value="f">Najlepiej dopasowane</option><option value="p">Najtańsze</option></select><button class="pill" id="fRated">Tylko ocenione</button></div>
+<div class="row"><select id="fBrand"></select><select id="fSort"><option value="r">Ranking wspólny</option><option value="rMarcin">Ranking Marcina</option><option value="rMadzia">Ranking Madzi</option><option value="f">Najlepiej dopasowane</option><option value="p">Najtańsze</option></select><button class="pill" id="fRated">Tylko ocenione</button></div>
 <div class="row"><button class="pill share" id="bShare">Wyślij link z ocenami</button><span id="msg"></span></div>
+<div class="sub" id="live"></div>
 <div id="topw"><h3>Wasze top</h3><div id="top"></div></div>
 <div id="grid"></div>
 </div>
@@ -157,7 +158,21 @@ function setMe(n){ME=n;keep();document.getElementById('ask').style.display='none
 async function rate(id,v){if(!ME){document.getElementById('ask').style.display='flex';return}
   LAST=id;const nv=R[ME][id]===v?0:v;if(nv)R[ME][id]=nv;else delete R[ME][id];keep();draw();
   try{history.replaceState(null,'',enc())}catch(e){}
+  post([{w:ME,k:id,r:nv}]);
   if(db){try{const d=db.doc('rate/'+ME.toLowerCase()+'--'+id);nv?await d.set({k:id,w:ME,r:nv}):await d.delete()}catch(e){}}}
+const API='https://oceny-production.up.railway.app/';let BUSY=0,SEQ=0,PEND=[],LIVE=false;
+try{PEND=JSON.parse(localStorage.getItem('deski2-pend')||'[]')}catch(e){}
+const savePend=()=>{try{localStorage.setItem('deski2-pend',JSON.stringify(PEND))}catch(e){}};
+function mark(ok){LIVE=ok;const m=document.getElementById('live');if(m)m.textContent=ok?'● Oceny wspólne, na żywo':'○ Brak połączenia – oceny zapisane w telefonie'}
+function take(j,seq){if(!j||!j.Marcin||!j.Madzia||BUSY>0||seq!==SEQ||PEND.length)return;const before=JSON.stringify(R);NAMES.forEach(n=>{R[n]=j[n]});if(JSON.stringify(R)!==before){keep();draw()}}
+async function flush(){if(!PEND.length||typeof fetch!=='function')return;BUSY++;const batch=PEND.slice();let j=null;
+  try{const r=await fetch(API,{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify(batch)});if(r.ok)j=await r.json()}catch(e){}
+  BUSY--;if(j&&j.Marcin){PEND=PEND.slice(batch.length);savePend();try{localStorage.setItem('deski2-sync','1')}catch(e){}mark(true);take(j,SEQ)}else mark(false)}
+function post(items){SEQ++;PEND=PEND.concat(items);savePend();return flush()}
+async function sync(){if(typeof fetch!=='function'||BUSY>0)return;let done=false;try{done=localStorage.getItem('deski2-sync')==='1'}catch(e){}
+  if(!done&&!PEND.length){const it=[];NAMES.forEach(n=>Object.keys(R[n]).forEach(k=>it.push({w:n,k:k,r:R[n][k]})));if(it.length){await post(it);return}}
+  if(PEND.length){await flush();return}
+  const seq=SEQ;try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();try{localStorage.setItem('deski2-sync','1')}catch(e){}mark(true);take(j,seq)}catch(e){mark(false)}}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const zl=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0zł';
 function draw(){
@@ -169,7 +184,8 @@ function draw(){
   sel.innerHTML='<option value="">Wszystkie marki</option>'+brands.map(b=>'<option'+(b===cur?' selected':'')+'>'+esc(b)+'</option>').join('');sel.dataset.l=LIST;
   let a=all.filter(x=>(!cur||x.b===cur)&&(!RATED||score(x.id)>0));
   const so=document.getElementById('fSort').value;
-  a=a.slice().sort((x,y)=>so==='p'?x.p-y.p:so==='f'?(x.f-y.f)||(score(y.id)-score(x.id))||(x.p-y.p):(score(y.id)-score(x.id))||((y.i?1:0)-(x.i?1:0))||(x.f-y.f)||(x.p-y.p));
+  const one=so.length>1&&so[0]==='r'?so.slice(1):'';const sc1=id=>one?(R[one][id]||0)*10+score(id):score(id);
+  a=a.slice().sort((x,y)=>so==='p'?x.p-y.p:so==='f'?(x.f-y.f)||(score(y.id)-score(x.id))||(x.p-y.p):(sc1(y.id)-sc1(x.id))||((y.i?1:0)-(x.i?1:0))||(x.f-y.f)||(x.p-y.p));
   document.getElementById('sub').textContent=INFO[LIST]+' · '+a.length+' desek';
   const T=all.filter(x=>score(x.id)>0).sort((x,y)=>score(y.id)-score(x.id)).slice(0,8),tw=document.getElementById('topw');
   tw.style.display=T.length?'':'none';document.getElementById('top').innerHTML=T.map((x,i)=>'<a href="#" data-go="'+x.id+'"><img alt="" src="img/'+x.i+'.jpg"><b>#'+(i+1)+' '+NAMES.map(n=>R[n][x.id]==2?'❤':R[n][x.id]==1?'★':'').join('')+'</b>'+esc(x.b+' '+x.m)+'</a>').join('');
@@ -179,7 +195,7 @@ function draw(){
     const vt=NAMES.map(n=>{const r=R[n][x.id]||0;return '<span class="v'+r+'">'+n+' '+(r==2?'❤':r==1?'★':'–')+'</span>'}).join('');
     const sz=(x.z||[]).map(s=>String(s).replace('.',',')).concat((x.w||[]).map(s=>'<b>'+s+'W</b>')).join(' · ');
     return '<div data-k="'+x.id+'" class="c'+(sc>=3?' top':'')+'"><a class="ph" target="_blank" rel="noopener" href="'+esc(x.u)+'">'+(x.i?'<img loading="lazy" alt="" src="img/'+x.i+'.jpg">':'')+'</a><div class="in">'+
-    (sc>0&&so==='r'?'<div class="rk">#'+rk+' w rankingu</div>':'')+
+    (sc>0&&so[0]==='r'&&(!one||R[one][x.id])?'<div class="rk">#'+rk+' w rankingu</div>':'')+
     '<div class="nm">'+esc(x.b+' '+x.m)+'</div>'+(x.v?'<div class="vr">'+esc(x.v)+'</div>':'')+
     '<span class="tg f'+x.f+'">'+['','Idealna','Pasuje','Na granicy'][x.f]+'</span>'+
     '<div class="sz">'+sz+' cm</div><div class="pr">'+zl(x.p)+(x.o?'<s>'+zl(x.o)+'</s>':'')+'</div>'+
@@ -200,7 +216,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 document.getElementById('fBrand').addEventListener('change',draw);document.getElementById('fSort').addEventListener('change',draw);
 load();try{if(dec(location.hash)>0)keep()}catch(e){}
 if(!ME)document.getElementById('ask').style.display='flex';
-draw();
+draw();sync();if(typeof setInterval==='function')setInterval(()=>{if(!document.hidden)sync()},4000);
 (async()=>{try{if(!window.claude||!window.claude.use)return;const api=await window.claude.use('db');db=api.db||api;
   db.collection('rate').onSnapshot(s=>{const docs=s.docs||s;docs.forEach(d=>{const v=d.data?d.data():d;if(v&&NAMES.includes(v.w)&&v.k)R[v.w][v.k]=v.r||1});keep();draw()})}catch(e){}})();
 </script></body></html>
