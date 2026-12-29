@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Deski Marcina i Madzi</title>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Deski</title>
+<meta name="apple-mobile-web-app-title" content="Deski"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0f1420">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#0f1420;--card:#19202f;--line:#2a3347;--tx:#eef2f8;--mu:#9aa6bb;--ac:#4f8cff;--st:#ffc83d;--he:#ff4f7b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:1100px;margin:0 auto;padding:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:14px;padding-top:calc(14px + env(safe-area-inset-top))}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .big button{font-size:clamp(26px,8vw,44px);font-weight:800;padding:18px 6px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--mu);cursor:pointer}
 .big button.on{background:var(--ac);border-color:var(--ac);color:#fff}
