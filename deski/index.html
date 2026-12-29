@@ -31,7 +31,7 @@ select{padding:8px 10px;border-radius:10px;border:1px solid var(--line);backgrou
 .bt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
 .bt button{font-size:22px;padding:8px 0;border-radius:10px;border:1px solid var(--line);background:#111827;color:#6b7690;cursor:pointer}
 .bt .s.on{background:var(--st);border-color:var(--st);color:#3a2a00}.bt .h.on{background:var(--he);border-color:var(--he);color:#fff}
-a.lk{color:#9cc0ff;font-size:13px;text-decoration:none}
+a.tt{color:#ff7aa5}a.lk{color:#9cc0ff;font-size:13px;text-decoration:none}
 #ask{position:fixed;inset:0;background:rgba(8,11,18,.96);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
 #ask .bx{width:100%;max-width:420px;text-align:center}#ask h2{font-size:30px;margin:0 0 18px}
 </style></head><body>
@@ -181,7 +181,7 @@ function draw(){
     '<span class="tg f'+x.f+'">'+['','Idealna','Pasuje','Na granicy'][x.f]+'</span>'+
     '<div class="sz">'+sz+' cm</div><div class="pr">'+zl(x.p)+(x.o?'<s>'+zl(x.o)+'</s>':'')+'</div>'+
     (vt?'<div class="vt">'+vt+'</div>':'')+
-    '<a class="lk" target="_blank" rel="noopener" href="'+esc(x.u)+'">'+'Zobacz w '+esc(x.s)+' ›</a>'+
+    '<a class="lk" target="_blank" rel="noopener" href="'+esc(x.u)+'">'+'Zobacz w '+esc(x.s)+' ›</a>'+'<a class="lk tt" target="_blank" rel="noopener" href="https://www.tiktok.com/search?q='+encodeURIComponent(x.b+' '+x.m+' snowboard')+'">♪ TikTok ›</a>'+
     '<div class="bt"><button class="s'+(mine==1?' on':'')+'" data-id="'+x.id+'" data-v="1" aria-label="Fajna">★</button><button class="h'+(mine==2?' on':'')+'" data-id="'+x.id+'" data-v="2" aria-label="Super">❤</button></div></div></div>'}).join('');
   if(G.querySelectorAll&&window.requestAnimationFrame){const mv=[];G.querySelectorAll('.c').forEach(e=>{const o=old[e.dataset.k];if(!o)return;const n=e.getBoundingClientRect(),dx=o.left-n.left,dy=o.top-n.top;if(!dx&&!dy)return;if(Math.abs(dy)>3000){return}e.style.transition='none';e.style.transform='translate('+dx+'px,'+dy+'px)';if(e.dataset.k===LAST)e.style.zIndex=2;mv.push(e)});
     requestAnimationFrame(()=>requestAnimationFrame(()=>mv.forEach(e=>{e.style.transition='transform .55s cubic-bezier(.2,.8,.2,1)';e.style.transform=''})))}
