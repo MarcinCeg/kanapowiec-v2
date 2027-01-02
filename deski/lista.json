@@ -1,0 +1,158 @@
+{
+"uwaga": "kopia zapasowa listy ulubionych z 2027-01-02 07:45; aktualna lista jest na serwerze /ceny/lista",
+"deski": [
+{
+"id": "w-burton-feelgood-tight-rope",
+"nazwa": "Burton Feelgood Tight Rope",
+"url": "https://supersklep.pl/i380305-deska-snowboardowa-burton-feelgood-wmn-tight-rope",
+"ostatnia_cena": 2799.9
+},
+{
+"id": "m-nitro-team-aktualna-kolekcja",
+"nazwa": "Nitro Team aktualna kolekcja",
+"url": "https://supersklep.pl/i381427-deska-snowboardowa-nitro-team",
+"ostatnia_cena": 2499.9
+},
+{
+"id": "w-burton-blossom-seahorse",
+"nazwa": "Burton Blossom Seahorse",
+"url": "https://supersklep.pl/i380292-deska-snowboardowa-burton-blossom-seahorse",
+"ostatnia_cena": 2549.9
+},
+{
+"id": "m-capita-super-doa-2026",
+"nazwa": "Capita Super DOA 2026",
+"url": "https://snowboardowy.pl/deski-snowboardowe-meskie/33380-41390-deska-snowboardowa-capita-super-doa-2026.html",
+"ostatnia_cena": 2639
+},
+{
+"id": "m-burton-process-bad-dog",
+"nazwa": "Burton Process Bad Dog",
+"url": "https://supersklep.pl/i383004-deska-snowboardowa-burton-process-bad-dog",
+"ostatnia_cena": 2499.9
+},
+{
+"id": "m-k2-courier-aktualna-kolekcja",
+"nazwa": "K2 Courier aktualna kolekcja",
+"url": "https://supersklep.pl/i381528-deska-snowboardowa-k2-courier",
+"ostatnia_cena": 1849.9
+},
+{
+"id": "m-burton-process-good-dog",
+"nazwa": "Burton Process Good Dog",
+"url": "https://supersklep.pl/i380303-deska-snowboardowa-burton-process-good-dog",
+"ostatnia_cena": 2499.9
+},
+{
+"id": "m-salomon-huck-knife-2027",
+"nazwa": "Salomon Huck Knife 2027",
+"url": "https://snowboardowy.pl/deski-snowboardowe-meskie/30120-42490-deska-snowboardowa-salomon-huck-knife-2027.html",
+"ostatnia_cena": 1999
+},
+{
+"id": "m-capita-doa-2027",
+"nazwa": "Capita DOA 2027",
+"url": "https://snowboardowy.pl/deski-snowboardowe-meskie/33941-43249-deska-snowboardowa-capita-doa-2027.html",
+"ostatnia_cena": 2369
+},
+{
+"id": "m-lib-tech-skate-banana-2027",
+"nazwa": "Lib Tech Skate Banana 2027",
+"url": "https://snowboardowy.pl/deski-snowboardowe-meskie/33630-42216-deska-snowboardowa-lib-tech-skate-banana-2027.html",
+"ostatnia_cena": 2539
+}
+],
+"uzywane": [
+{
+"q": "burton feelgood",
+"dlugosc_cm": "144-153",
+"rocznik_od": 2024,
+"olx": "https://www.olx.pl/sport-hobby/sporty-zimowe/snowboard/q-burton-feelgood/?search%5Bfilter_enum_state%5D%5B0%5D=used",
+"allegro": "https://allegrolokalnie.pl/oferty/q/burton%20feelgood%20snowboard",
+"deski": [
+"w-burton-feelgood-tight-rope"
+]
+},
+{
+"q": "nitro team",
+"dlugosc_cm": "158-165",
+"rocznik_od": 2024,
+"olx": "https://www.olx.pl/sport-hobby/sporty-zimowe/snowboard/q-nitro-team/?search%5Bfilter_enum_state%5D%5B0%5D=used",
+"allegro": "https://allegrolokalnie.pl/oferty/q/nitro%20team%20snowboard",
+"deski": [
+"m-nitro-team-aktualna-kolekcja"
+]
+},
+{
+"q": "burton blossom",
+"dlugosc_cm": "144-153",
+"rocznik_od": 2024,
+"olx": "https://www.olx.pl/sport-hobby/sporty-zimowe/snowboard/q-burton-blossom/?search%5Bfilter_enum_state%5D%5B0%5D=used",
+"allegro": "https://allegrolokalnie.pl/oferty/q/burton%20blossom%20snowboard",
+"deski": [
+"w-burton-blossom-seahorse"
+]
+},
+{
+"q": "capita super doa",
+"dlugosc_cm": "158-165",
+"rocznik_od": 2024,
+"olx": "https://www.olx.pl/sport-hobby/sporty-zimowe/snowboard/q-capita-super-doa/?search%5Bfilter_enum_state%5D%5B0%5D=used",
+"allegro": "https://allegrolokalnie.pl/oferty/q/capita%20super%20doa%20snowboard",
+"deski": [
+"m-capita-super-doa-2026"
+]
+},
+{
+"q": "burton process",
+"dlugosc_cm": "158-165",
+"rocznik_od": 2024,
+"olx": "https://www.olx.pl/sport-hobby/sporty-zimowe/snowboard/q-burton-process/?search%5Bfilter_enum_state%5D%5B0%5D=used",
+"allegro": "https://allegrolokalnie.pl/oferty/q/burton%20process%20snowboard",
+"deski": [
+"m-burton-process-bad-dog",
+"m-burton-process-good-dog"
+]
+},
+{
+"q": "k2 courier",
+"dlugosc_cm": "158-165",
+"rocznik_od": 2024,
+"olx": "https://www.olx.pl/sport-hobby/sporty-zimowe/snowboard/q-k2-courier/?search%5Bfilter_enum_state%5D%5B0%5D=used",
+"allegro": "https://allegrolokalnie.pl/oferty/q/k2%20courier%20snowboard",
+"deski": [
+"m-k2-courier-aktualna-kolekcja"
+]
+},
+{
+"q": "salomon huck knife",
+"dlugosc_cm": "158-165",
+"rocznik_od": 2024,
+"olx": "https://www.olx.pl/sport-hobby/sporty-zimowe/snowboard/q-salomon-huck-knife/?search%5Bfilter_enum_state%5D%5B0%5D=used",
+"allegro": "https://allegrolokalnie.pl/oferty/q/salomon%20huck%20knife%20snowboard",
+"deski": [
+"m-salomon-huck-knife-2027"
+]
+},
+{
+"q": "capita doa",
+"dlugosc_cm": "158-165",
+"rocznik_od": 2024,
+"olx": "https://www.olx.pl/sport-hobby/sporty-zimowe/snowboard/q-capita-doa/?search%5Bfilter_enum_state%5D%5B0%5D=used",
+"allegro": "https://allegrolokalnie.pl/oferty/q/capita%20doa%20snowboard",
+"deski": [
+"m-capita-doa-2027"
+]
+},
+{
+"q": "lib tech skate banana",
+"dlugosc_cm": "158-165",
+"rocznik_od": 2024,
+"olx": "https://www.olx.pl/sport-hobby/sporty-zimowe/snowboard/q-lib-tech-skate-banana/?search%5Bfilter_enum_state%5D%5B0%5D=used",
+"allegro": "https://allegrolokalnie.pl/oferty/q/lib%20tech%20skate%20banana%20snowboard",
+"deski": [
+"m-lib-tech-skate-banana-2027"
+]
+}
+]
+}
